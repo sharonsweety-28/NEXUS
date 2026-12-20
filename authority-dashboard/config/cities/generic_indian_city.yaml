@@ -1,0 +1,195 @@
+id: generic_indian_city
+name: Generic Indian City
+subtitle: Reusable Indian Mixed-Traffic Arterial & Local Network
+data_classification: SYNTHETIC_REFERENCE_NETWORK
+geometry_notice: Reusable synthetic Indian urban traffic model with arterial roads, local streets, school zones, and market corridors.
+center:
+  lat: 20.5937
+  lon: 78.9629
+timezone: Asia/Kolkata
+weather_baseline:
+  condition: Clear
+  rain_intensity_mm_hr: 0.0
+  visibility_km: 10.0
+  road_friction_factor: 1.0
+vehicle_mix_baseline:
+  two_wheelers: 0.42
+  cars: 0.24
+  auto_rickshaws: 0.16
+  buses: 0.05
+  trucks: 0.05
+  vans: 0.04
+  cycles: 0.04
+intersections:
+  - id: GEN-J01
+    name: Central Chowk
+    road_type: arterial
+    lat: 20.5980
+    lon: 78.9610
+    map_x: 485
+    map_y: 280
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: transit_hub
+    base_demand: 0.66
+    pedestrian_base: 46
+  - id: GEN-J02
+    name: Old Market Bazaar
+    road_type: local
+    lat: 20.5910
+    lon: 78.9490
+    map_x: 240
+    map_y: 325
+    lanes: 2
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: market_zone
+    base_demand: 0.70
+    pedestrian_base: 62
+  - id: GEN-J03
+    name: Municipal School Zone
+    road_type: local
+    lat: 20.6060
+    lon: 78.9520
+    map_x: 295
+    map_y: 165
+    lanes: 2
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: school_zone
+    base_demand: 0.54
+    pedestrian_base: 58
+  - id: GEN-J04
+    name: Metro Arterial East
+    road_type: arterial
+    lat: 20.6040
+    lon: 78.9760
+    map_x: 730
+    map_y: 185
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: arterial_corridor
+    base_demand: 0.63
+    pedestrian_base: 32
+  - id: GEN-J05
+    name: District Hospital Gate
+    road_type: arterial
+    lat: 20.5860
+    lon: 78.9690
+    map_x: 620
+    map_y: 445
+    lanes: 3
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: hospital_zone
+    base_demand: 0.57
+    pedestrian_base: 35
+  - id: GEN-J06
+    name: Ring Road South
+    road_type: arterial
+    lat: 20.5810
+    lon: 78.9510
+    map_x: 330
+    map_y: 510
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: false
+    zone_type: freight_bypass
+    base_demand: 0.61
+    pedestrian_base: 18
+  - id: GEN-J07
+    name: Tech Park Outer Signal
+    road_type: arterial
+    lat: 20.5930
+    lon: 78.9850
+    map_x: 845
+    map_y: 375
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: employment_corridor
+    base_demand: 0.65
+    pedestrian_base: 29
+road_segments:
+  - id: GEN-S01
+    name: Station Arterial West
+    from: GEN-J02
+    to: GEN-J01
+    road_class: arterial
+    length_m: 1350
+    speed_limit_kmph: 40
+    capacity_pcu_hr: 2100
+  - id: GEN-S02
+    name: Vidya Mandir Lane
+    from: GEN-J03
+    to: GEN-J01
+    road_class: local
+    length_m: 1150
+    speed_limit_kmph: 30
+    capacity_pcu_hr: 1350
+  - id: GEN-S03
+    name: Bazaar North Link
+    from: GEN-J02
+    to: GEN-J03
+    road_class: local
+    length_m: 1200
+    speed_limit_kmph: 30
+    capacity_pcu_hr: 1200
+  - id: GEN-S04
+    name: Metro Elevated Corridor
+    from: GEN-J01
+    to: GEN-J04
+    road_class: arterial
+    length_m: 2100
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 3000
+  - id: GEN-S05
+    name: Civic Center Avenue
+    from: GEN-J01
+    to: GEN-J05
+    road_class: arterial
+    length_m: 1650
+    speed_limit_kmph: 45
+    capacity_pcu_hr: 2400
+  - id: GEN-S06
+    name: Outer Ring North
+    from: GEN-J03
+    to: GEN-J04
+    road_class: arterial
+    length_m: 2600
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 2600
+  - id: GEN-S07
+    name: Market Bypass Road
+    from: GEN-J02
+    to: GEN-J06
+    road_class: local
+    length_m: 1450
+    speed_limit_kmph: 35
+    capacity_pcu_hr: 1650
+  - id: GEN-S08
+    name: Hospital Ring Link
+    from: GEN-J06
+    to: GEN-J05
+    road_class: arterial
+    length_m: 1750
+    speed_limit_kmph: 45
+    capacity_pcu_hr: 2400
+  - id: GEN-S09
+    name: Tech Corridor South
+    from: GEN-J05
+    to: GEN-J07
+    road_class: arterial
+    length_m: 1900
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 2700
+  - id: GEN-S10
+    name: IT Park Link
+    from: GEN-J04
+    to: GEN-J07
+    road_class: arterial
+    length_m: 1800
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 2800

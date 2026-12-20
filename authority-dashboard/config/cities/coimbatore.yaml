@@ -1,0 +1,224 @@
+id: coimbatore
+name: Coimbatore, Tamil Nadu
+subtitle: Illustrative Coimbatore Urban Corridor Network
+data_classification: ILLUSTRATIVE_CONFIGURED_NETWORK
+geometry_notice: Illustrative topological model inspired by Coimbatore corridors (Avinashi Rd, Cross-Cut Rd, DB Rd, Ukkadam). Not live municipal sensor telemetry.
+center:
+  lat: 11.0168
+  lon: 76.9558
+timezone: Asia/Kolkata
+weather_baseline:
+  condition: Clear
+  rain_intensity_mm_hr: 0.0
+  visibility_km: 9.5
+  road_friction_factor: 1.0
+vehicle_mix_baseline:
+  two_wheelers: 0.44
+  cars: 0.22
+  auto_rickshaws: 0.17
+  buses: 0.06
+  trucks: 0.04
+  vans: 0.04
+  cycles: 0.03
+intersections:
+  - id: CBE-J01
+    name: Gandhipuram Central
+    road_type: arterial
+    lat: 11.0183
+    lon: 76.9674
+    map_x: 490
+    map_y: 230
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: commercial_transit_hub
+    base_demand: 0.72
+    pedestrian_base: 48
+  - id: CBE-J02
+    name: RS Puram DB Road
+    road_type: arterial
+    lat: 11.0089
+    lon: 76.9512
+    map_x: 245
+    map_y: 265
+    lanes: 3
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: market_commercial
+    base_demand: 0.56
+    pedestrian_base: 42
+  - id: CBE-J03
+    name: Lakshmi Mills Junction
+    road_type: arterial
+    lat: 11.0132
+    lon: 76.9838
+    map_x: 690
+    map_y: 250
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: arterial_corridor
+    base_demand: 0.68
+    pedestrian_base: 26
+  - id: CBE-J04
+    name: Peelamedu Hopes College
+    road_type: arterial
+    lat: 11.0252
+    lon: 77.0124
+    map_x: 875
+    map_y: 195
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: institutional_airport_corridor
+    base_demand: 0.64
+    pedestrian_base: 38
+  - id: CBE-J05
+    name: Town Hall Oppanakara
+    road_type: local_arterial
+    lat: 10.9969
+    lon: 76.9609
+    map_x: 340
+    map_y: 415
+    lanes: 2
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: dense_market_zone
+    base_demand: 0.74
+    pedestrian_base: 64
+  - id: CBE-J06
+    name: Ukkadam Bypass Hub
+    road_type: arterial
+    lat: 10.9896
+    lon: 76.9612
+    map_x: 385
+    map_y: 545
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: freight_bus_terminus
+    base_demand: 0.70
+    pedestrian_base: 36
+  - id: CBE-J07
+    name: Sungam Roundabout
+    road_type: arterial
+    lat: 10.9964
+    lon: 76.9765
+    map_x: 590
+    map_y: 445
+    lanes: 3
+    has_pedestrian_crossing: true
+    has_bus_stop: false
+    zone_type: hospital_arterial
+    base_demand: 0.58
+    pedestrian_base: 24
+  - id: CBE-J08
+    name: Singanallur Signal
+    road_type: arterial
+    lat: 11.0005
+    lon: 77.0228
+    map_x: 845
+    map_y: 455
+    lanes: 4
+    has_pedestrian_crossing: true
+    has_bus_stop: true
+    zone_type: industrial_highway_gate
+    base_demand: 0.62
+    pedestrian_base: 28
+road_segments:
+  - id: CBE-S01
+    name: Cross-Cut Road West
+    from: CBE-J02
+    to: CBE-J01
+    road_class: arterial
+    length_m: 1450
+    speed_limit_kmph: 45
+    capacity_pcu_hr: 2400
+  - id: CBE-S02
+    name: Avinashi Rd Central
+    from: CBE-J01
+    to: CBE-J03
+    road_class: arterial
+    length_m: 1850
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 3100
+  - id: CBE-S03
+    name: Avinashi Rd East
+    from: CBE-J03
+    to: CBE-J04
+    road_class: arterial
+    length_m: 2600
+    speed_limit_kmph: 55
+    capacity_pcu_hr: 3200
+  - id: CBE-S04
+    name: Brookefields Link Rd
+    from: CBE-J02
+    to: CBE-J05
+    road_class: local
+    length_m: 1300
+    speed_limit_kmph: 35
+    capacity_pcu_hr: 1450
+  - id: CBE-S05
+    name: Big Bazaar Connector
+    from: CBE-J01
+    to: CBE-J05
+    road_class: local
+    length_m: 1650
+    speed_limit_kmph: 35
+    capacity_pcu_hr: 1600
+  - id: CBE-S06
+    name: Oppanakara South
+    from: CBE-J05
+    to: CBE-J06
+    road_class: local
+    length_m: 920
+    speed_limit_kmph: 30
+    capacity_pcu_hr: 1500
+  - id: CBE-S07
+    name: Trichy Rd Central
+    from: CBE-J01
+    to: CBE-J07
+    road_class: arterial
+    length_m: 2100
+    speed_limit_kmph: 45
+    capacity_pcu_hr: 2300
+  - id: CBE-S08
+    name: Nava India Link
+    from: CBE-J03
+    to: CBE-J07
+    road_class: arterial
+    length_m: 1700
+    speed_limit_kmph: 45
+    capacity_pcu_hr: 2100
+  - id: CBE-S09
+    name: Sungam Bypass Link
+    from: CBE-J06
+    to: CBE-J07
+    road_class: arterial
+    length_m: 1600
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 2500
+  - id: CBE-S10
+    name: Trichy Rd East
+    from: CBE-J07
+    to: CBE-J08
+    road_class: arterial
+    length_m: 2900
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 2600
+  - id: CBE-S11
+    name: Kamarajar Road
+    from: CBE-J04
+    to: CBE-J08
+    road_class: arterial
+    length_m: 2300
+    speed_limit_kmph: 50
+    capacity_pcu_hr: 2200
+  - id: CBE-S12
+    name: Mettupalayam Feeder
+    from: CBE-J02
+    to: CBE-J06
+    road_class: local
+    length_m: 2200
+    speed_limit_kmph: 40
+    capacity_pcu_hr: 1700

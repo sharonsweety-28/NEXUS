@@ -1,0 +1,722 @@
+[
+ {
+  "kind": "hospital",
+  "name": "Saravana Dental Care Hospital",
+  "lat": 11.0028292,
+  "lon": 76.9513725
+ },
+ {
+  "kind": "hospital",
+  "name": "Senthil Hospital",
+  "lat": 11.0089752,
+  "lon": 76.9578034
+ },
+ {
+  "kind": "hospital",
+  "name": "Rasi Hospital",
+  "lat": 11.0097731,
+  "lon": 76.9503293
+ },
+ {
+  "kind": "hospital",
+  "name": "Arasu Medicals",
+  "lat": 11.010593,
+  "lon": 76.950234
+ },
+ {
+  "kind": "hospital",
+  "name": "Vasan Eye Care Hospital, Coimbatore",
+  "lat": 11.0091245,
+  "lon": 76.9454058
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr K Padmavathy Hospital",
+  "lat": 11.0081878,
+  "lon": 76.9578948
+ },
+ {
+  "kind": "hospital",
+  "name": "Maruthi Hospital, Coimbatore",
+  "lat": 11.0031531,
+  "lon": 76.9513019
+ },
+ {
+  "kind": "hospital",
+  "name": "Sruti Hospitals",
+  "lat": 11.0060677,
+  "lon": 76.9525994
+ },
+ {
+  "kind": "hospital",
+  "name": "Ponnaiah Hospital",
+  "lat": 11.0108047,
+  "lon": 76.9530054
+ },
+ {
+  "kind": "hospital",
+  "name": "Shanmuga Hospital Rs Puram",
+  "lat": 11.0029,
+  "lon": 76.948869
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr.Manoharan Hospital, Thadagam, Coimbatore",
+  "lat": 11.0067511,
+  "lon": 76.9452484
+ },
+ {
+  "kind": "hospital",
+  "name": "Seetharam Hospital, Coimbatore",
+  "lat": 10.99941,
+  "lon": 76.948495
+ },
+ {
+  "kind": "hospital",
+  "name": "Muniyappa Hospital, Coimbatore",
+  "lat": 11.0060689,
+  "lon": 76.9527967
+ },
+ {
+  "kind": "hospital",
+  "name": "Rajalakshmi Hospital, Coimbatore",
+  "lat": 11.0044176,
+  "lon": 76.9503459
+ },
+ {
+  "kind": "hospital",
+  "name": "Guru Kirupa Hospital, Pn Palayam, Coimbatore",
+  "lat": 10.9995252,
+  "lon": 76.9511992
+ },
+ {
+  "kind": "hospital",
+  "name": "Vishnu Hospital",
+  "lat": 11.0076298,
+  "lon": 76.9576345
+ },
+ {
+  "kind": "hospital",
+  "name": "Rex Ortho Hospital",
+  "lat": 11.008405,
+  "lon": 76.956396
+ },
+ {
+  "kind": "hospital",
+  "name": "N R Hospital",
+  "lat": 11.0112326,
+  "lon": 76.9548289
+ },
+ {
+  "kind": "hospital",
+  "name": "Srigiri Ayurvedic Hospital",
+  "lat": 11.0081541,
+  "lon": 76.9578763
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr. K Shitra Hospital",
+  "lat": 11.0052314,
+  "lon": 76.9555303
+ },
+ {
+  "kind": "hospital",
+  "name": "Sri Vishnu Priya Hospital",
+  "lat": 10.998711,
+  "lon": 76.951222
+ },
+ {
+  "kind": "hospital",
+  "name": "R.S Hospital",
+  "lat": 11.0091279,
+  "lon": 76.954667
+ },
+ {
+  "kind": "hospital",
+  "name": "Kamala Prakash Hospital",
+  "lat": 11.007283,
+  "lon": 76.956267
+ },
+ {
+  "kind": "hospital",
+  "name": "Iswarya Hospital",
+  "lat": 11.0002483,
+  "lon": 76.9518169
+ },
+ {
+  "kind": "hospital",
+  "name": "K Jagathnathan Hospital",
+  "lat": 10.999154,
+  "lon": 76.951549
+ },
+ {
+  "kind": "hospital",
+  "name": "Mak Hospital",
+  "lat": 11.008435,
+  "lon": 76.9580134
+ },
+ {
+  "kind": "police",
+  "name": "B-2 R.S.Puram police station",
+  "lat": 11.0053262,
+  "lon": 76.9500311
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr. S. G. Rajarathinam Hospital",
+  "lat": 11.0095256,
+  "lon": 76.9619316
+ },
+ {
+  "kind": "hospital",
+  "name": "K. G. Hospital, Coimbatore",
+  "lat": 11.0004227,
+  "lon": 76.9715023
+ },
+ {
+  "kind": "police",
+  "name": "District Police Office",
+  "lat": 10.9990022,
+  "lon": 76.9677805
+ },
+ {
+  "kind": "police",
+  "name": "C2- Race Course Police Station, Coimbatore",
+  "lat": 11.001692,
+  "lon": 76.9713177
+ },
+ {
+  "kind": "hospital",
+  "name": "KG Hospital Blood Bank",
+  "lat": 11.0004991,
+  "lon": 76.9716378
+ },
+ {
+  "kind": "hospital",
+  "name": "Seethalakshmi Maternity Hospital",
+  "lat": 11.0065379,
+  "lon": 76.9600631
+ },
+ {
+  "kind": "hospital",
+  "name": "Masonic Medical Centre For Children",
+  "lat": 10.9997961,
+  "lon": 76.9799441
+ },
+ {
+  "kind": "hospital",
+  "name": "Coimbatore Kidney Centre",
+  "lat": 11.009415,
+  "lon": 76.9893791
+ },
+ {
+  "kind": "hospital",
+  "name": "ECHS",
+  "lat": 11.0051924,
+  "lon": 76.9879176
+ },
+ {
+  "kind": "hospital",
+  "name": "ECHS Polyclinic",
+  "lat": 11.0053321,
+  "lon": 76.9876533
+ },
+ {
+  "kind": "hospital",
+  "name": "Om Sakthi Hospital, Coimbatore",
+  "lat": 11.00282,
+  "lon": 76.988996
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr. G. Thiagarajan's Memorial Hospital",
+  "lat": 11.00534,
+  "lon": 76.989401
+ },
+ {
+  "kind": "hospital",
+  "name": "Sengaliappan Nursing Home",
+  "lat": 11.0165542,
+  "lon": 76.955239
+ },
+ {
+  "kind": "hospital",
+  "name": "Coimbatore Bone and Joint Foundation (P) Ltd.",
+  "lat": 11.0149404,
+  "lon": 76.9543844
+ },
+ {
+  "kind": "hospital",
+  "name": "Sitalakshmi Hospital",
+  "lat": 11.0142906,
+  "lon": 76.9449521
+ },
+ {
+  "kind": "hospital",
+  "name": "Manonmani Hospital",
+  "lat": 11.0147975,
+  "lon": 76.9475002
+ },
+ {
+  "kind": "hospital",
+  "name": "Preetam's Cardio Care",
+  "lat": 11.0152003,
+  "lon": 76.9498136
+ },
+ {
+  "kind": "hospital",
+  "name": "The Eye Foundaton",
+  "lat": 11.0134549,
+  "lon": 76.9496753
+ },
+ {
+  "kind": "hospital",
+  "name": "Aravind Eye Hospital (City Centre)",
+  "lat": 11.0153158,
+  "lon": 76.9539881
+ },
+ {
+  "kind": "hospital",
+  "name": "Lotus Eye Care Hospital, Coimbatore",
+  "lat": 11.0140006,
+  "lon": 76.9543624
+ },
+ {
+  "kind": "hospital",
+  "name": "Vijaya Hospitals",
+  "lat": 11.0148532,
+  "lon": 76.9489909
+ },
+ {
+  "kind": "hospital",
+  "name": "Eye Trust Hospital",
+  "lat": 11.0242987,
+  "lon": 76.9582327
+ },
+ {
+  "kind": "hospital",
+  "name": "Vikaram ENT Hospital, Coimbatore",
+  "lat": 11.0120021,
+  "lon": 76.9494063
+ },
+ {
+  "kind": "hospital",
+  "name": "Veeku Hospital",
+  "lat": 11.0150799,
+  "lon": 76.9517022
+ },
+ {
+  "kind": "hospital",
+  "name": "Vedanayagam Hospital (P) Limited",
+  "lat": 11.0144375,
+  "lon": 76.9504979
+ },
+ {
+  "kind": "hospital",
+  "name": "Rao Hospital",
+  "lat": 11.018513,
+  "lon": 76.9445555
+ },
+ {
+  "kind": "hospital",
+  "name": "Kumaran Hospital, Coimbatore",
+  "lat": 11.0150812,
+  "lon": 76.95132
+ },
+ {
+  "kind": "hospital",
+  "name": "Sankara Eye Hospital, Coimbatore",
+  "lat": 11.0133673,
+  "lon": 76.9553728
+ },
+ {
+  "kind": "hospital",
+  "name": "Madurai Eye Center",
+  "lat": 11.0137122,
+  "lon": 76.951316
+ },
+ {
+  "kind": "hospital",
+  "name": "Parvathy Hospitals",
+  "lat": 11.01472,
+  "lon": 76.952299
+ },
+ {
+  "kind": "hospital",
+  "name": "Sathya Medical Centre & Hospital",
+  "lat": 11.0238937,
+  "lon": 76.9582121
+ },
+ {
+  "kind": "hospital",
+  "name": "Arun Urology Hospital",
+  "lat": 11.0143168,
+  "lon": 76.9449938
+ },
+ {
+  "kind": "hospital",
+  "name": "Rao Hospital",
+  "lat": 11.0131526,
+  "lon": 76.948405
+ },
+ {
+  "kind": "hospital",
+  "name": "PGS Hospital",
+  "lat": 11.0153485,
+  "lon": 76.9524368
+ },
+ {
+  "kind": "hospital",
+  "name": "Ellen Multispeciality Hospital",
+  "lat": 11.0213634,
+  "lon": 76.9708723
+ },
+ {
+  "kind": "hospital",
+  "name": "GP Hospital",
+  "lat": 11.0201233,
+  "lon": 76.9710726
+ },
+ {
+  "kind": "hospital",
+  "name": "Kongunad Hospital, Coimbatore",
+  "lat": 11.018058,
+  "lon": 76.9604883
+ },
+ {
+  "kind": "hospital",
+  "name": "Sheela Clinic",
+  "lat": 11.01843,
+  "lon": 76.9604642
+ },
+ {
+  "kind": "police",
+  "name": "Womens Police Station",
+  "lat": 11.0155688,
+  "lon": 76.9683463
+ },
+ {
+  "kind": "police",
+  "name": "Kattor Police Station",
+  "lat": 11.0153033,
+  "lon": 76.968307
+ },
+ {
+  "kind": "hospital",
+  "name": "City Hospital",
+  "lat": 11.0193391,
+  "lon": 76.9635166
+ },
+ {
+  "kind": "hospital",
+  "name": "Bethel Hospital",
+  "lat": 11.0190021,
+  "lon": 76.962084
+ },
+ {
+  "kind": "hospital",
+  "name": "Ashwin Hospital",
+  "lat": 11.0241826,
+  "lon": 76.9731186
+ },
+ {
+  "kind": "hospital",
+  "name": "Bethel Hospital Pvt. Ltd. - Coimbatore",
+  "lat": 11.0187223,
+  "lon": 76.9612328
+ },
+ {
+  "kind": "hospital",
+  "name": "The Balakrishnan Hospital",
+  "lat": 11.0190567,
+  "lon": 76.9625585
+ },
+ {
+  "kind": "hospital",
+  "name": "Lalitha Hospital",
+  "lat": 11.0174139,
+  "lon": 76.9617565
+ },
+ {
+  "kind": "hospital",
+  "name": "Spt Hospitals",
+  "lat": 11.0143493,
+  "lon": 76.9614293
+ },
+ {
+  "kind": "hospital",
+  "name": "Roselet Medical ObgandSurgical Centre",
+  "lat": 11.0177943,
+  "lon": 76.9612482
+ },
+ {
+  "kind": "hospital",
+  "name": "Sengottaiah Hospital, Coimbatore",
+  "lat": 11.0225148,
+  "lon": 76.9601579
+ },
+ {
+  "kind": "hospital",
+  "name": "Preethi Medical Centre",
+  "lat": 11.0208486,
+  "lon": 76.9649585
+ },
+ {
+  "kind": "hospital",
+  "name": "Ramakrishna Hospital",
+  "lat": 11.0207084,
+  "lon": 76.972413
+ },
+ {
+  "kind": "hospital",
+  "name": "Becker Manual Hospital",
+  "lat": 11.020659,
+  "lon": 76.968611
+ },
+ {
+  "kind": "police",
+  "name": "C1 Katoor Police Station",
+  "lat": 11.0145917,
+  "lon": 76.968262
+ },
+ {
+  "kind": "hospital",
+  "name": "Vasan Eye Care Hospital",
+  "lat": 11.0124743,
+  "lon": 76.9862396
+ },
+ {
+  "kind": "hospital",
+  "name": "Nandha Hospital",
+  "lat": 11.0168636,
+  "lon": 76.9756664
+ },
+ {
+  "kind": "hospital",
+  "name": "Sudha Hospital",
+  "lat": 11.0168278,
+  "lon": 76.9758131
+ },
+ {
+  "kind": "hospital",
+  "name": "Ishaiah Hospital, Coimbatore",
+  "lat": 11.0154329,
+  "lon": 76.9779193
+ },
+ {
+  "kind": "hospital",
+  "name": "Arc Fertility Hospital",
+  "lat": 11.012539,
+  "lon": 76.986166
+ },
+ {
+  "kind": "hospital",
+  "name": "K.B.S. Hospital",
+  "lat": 11.0157437,
+  "lon": 76.9842202
+ },
+ {
+  "kind": "hospital",
+  "name": "K T V R Group Hospital",
+  "lat": 11.026167,
+  "lon": 76.9499384
+ },
+ {
+  "kind": "hospital",
+  "name": "Womens Medical Centre, Coimbatore",
+  "lat": 11.0337824,
+  "lon": 76.9517175
+ },
+ {
+  "kind": "hospital",
+  "name": "Somu medicals",
+  "lat": 11.0264568,
+  "lon": 76.9448591
+ },
+ {
+  "kind": "hospital",
+  "name": "Akila Medicals",
+  "lat": 11.0265516,
+  "lon": 76.9443924
+ },
+ {
+  "kind": "police",
+  "name": "C-3 Saibaba Colony Police Station",
+  "lat": 11.0266348,
+  "lon": 76.9515967
+ },
+ {
+  "kind": "hospital",
+  "name": "BKR Heart Center",
+  "lat": 11.0248424,
+  "lon": 76.9564023
+ },
+ {
+  "kind": "hospital",
+  "name": "Shri Hari Hospital, Coimbatore",
+  "lat": 11.0265248,
+  "lon": 76.9475939
+ },
+ {
+  "kind": "hospital",
+  "name": "Vishnu Ent Hospital - Coimbatore",
+  "lat": 11.0265389,
+  "lon": 76.9470734
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr. BRJ Ortho Centre",
+  "lat": 11.0340354,
+  "lon": 76.9512209
+ },
+ {
+  "kind": "hospital",
+  "name": "Onecare Ortho Hospital",
+  "lat": 11.026568,
+  "lon": 76.948798
+ },
+ {
+  "kind": "hospital",
+  "name": "Aswin Hospital",
+  "lat": 11.0255271,
+  "lon": 76.9515108
+ },
+ {
+  "kind": "hospital",
+  "name": "Sakthi Fertility Hospital",
+  "lat": 11.0255323,
+  "lon": 76.9463747
+ },
+ {
+  "kind": "hospital",
+  "name": "Kandaswamy Sidhq Hospital",
+  "lat": 11.026645,
+  "lon": 76.945987
+ },
+ {
+  "kind": "hospital",
+  "name": "Sai Shraddha Hospitality",
+  "lat": 11.0254581,
+  "lon": 76.9726262
+ },
+ {
+  "kind": "police",
+  "name": "Rathinapuri Police Station",
+  "lat": 11.0250344,
+  "lon": 76.9715748
+ },
+ {
+  "kind": "police",
+  "name": "Rathinapuri B-15 Police Station",
+  "lat": 11.0252974,
+  "lon": 76.9689359
+ },
+ {
+  "kind": "police",
+  "name": "Commisioner Office",
+  "lat": 11.0007548,
+  "lon": 76.96811743999999
+ },
+ {
+  "kind": "hospital",
+  "name": "Global Ortho & Trauma Hospital",
+  "lat": 11.010850260000002,
+  "lon": 76.966106
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr N S Palaniappan Nursing Home",
+  "lat": 11.00789104,
+  "lon": 76.96623084
+ },
+ {
+  "kind": "hospital",
+  "name": "Coimbatore Corporation Maternity Centre",
+  "lat": 11.00678846,
+  "lon": 76.96688436000001
+ },
+ {
+  "kind": "hospital",
+  "name": "Airforce Hospital",
+  "lat": 11.005708,
+  "lon": 76.98607672
+ },
+ {
+  "kind": "hospital",
+  "name": "Kovai Diabetes Speciality Centre and Hospital",
+  "lat": 11.0159344375,
+  "lon": 76.96142376250002
+ },
+ {
+  "kind": "hospital",
+  "name": "M. V. Eye Care Centre",
+  "lat": 11.012933239999999,
+  "lon": 76.9629617
+ },
+ {
+  "kind": "hospital",
+  "name": "Seesha Karunya Community Hospital",
+  "lat": 11.01606678,
+  "lon": 76.95940038
+ },
+ {
+  "kind": "hospital",
+  "name": "Ganga Medical Centre and Hospitals Pvt. Ltd ,Ramnagar",
+  "lat": 11.01586316,
+  "lon": 76.95950428
+ },
+ {
+  "kind": "hospital",
+  "name": "Jeevan Clinic and Hospital, Coimbatore",
+  "lat": 11.019902228571429,
+  "lon": 76.96704698571429
+ },
+ {
+  "kind": "hospital",
+  "name": "Aiswarya Clinic",
+  "lat": 11.022829480000002,
+  "lon": 76.96552884
+ },
+ {
+  "kind": "hospital",
+  "name": "Nithya Hospital",
+  "lat": 11.02108388,
+  "lon": 76.96655068
+ },
+ {
+  "kind": "hospital",
+  "name": "Krishna Nursing Home",
+  "lat": 11.01529598,
+  "lon": 76.95953062000001
+ },
+ {
+  "kind": "hospital",
+  "name": "Sri Ramakrishna Hospital",
+  "lat": 11.023314785714287,
+  "lon": 76.97652242857143
+ },
+ {
+  "kind": "hospital",
+  "name": "Sri Ramakrishna Hospital, Coimbatore",
+  "lat": 11.023239949999999,
+  "lon": 76.97766511666667
+ },
+ {
+  "kind": "hospital",
+  "name": "Bragathi Hospital",
+  "lat": 11.021565,
+  "lon": 76.9770714
+ },
+ {
+  "kind": "hospital",
+  "name": "Ganga Hospital",
+  "lat": 11.026063420000002,
+  "lon": 76.95243392
+ },
+ {
+  "kind": "hospital",
+  "name": "Dr.Sengaliappan Nursing Home, Coimbatore",
+  "lat": 11.027256920000001,
+  "lon": 76.95010878000001
+ }
+]

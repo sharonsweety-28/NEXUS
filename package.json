@@ -1,0 +1,10 @@
+{
+  "name": "gandhipuram-coordination-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python tools/serve.py 8080",
+    "data": "node tools/fetch-map-data.mjs",
+    "check": "node tools/headless-run.mjs"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f6b4f" />
+  <title>Nexus: your trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="user.css" />
+</head>
+<body>
+  <button id="demo-toggle" class="demo-toggle" aria-expanded="false" aria-controls="presenter">Demo</button>
+  <aside class="presenter" id="presenter" aria-label="Demo controls">
+    <button id="demo-close" class="demo-close" aria-label="Close demo controls">Close</button>
+    <h1>Nexus user app</h1>
+    <p class="lede">Driver phone simulator. Demo controls are hidden on a real phone.</p>
+
+    <h2 class="demo-h">Trip</h2>
+    <button id="d-trip">Start a new trip</button>
+    <h2 class="demo-h">Emergency</h2>
+    <button id="d-ambulance" class="siren">Ambulance behind me</button>
+    <button id="d-witness" class="siren">Crash ahead (reroute)</button>
+    <button id="d-crash" class="siren">Trigger accident SOS</button>
+    <button id="d-impact" class="siren">Simulate impact (10s SOS)</button>
+    <h2 class="demo-h">Community</h2>
+    <label class="check"><input type="checkbox" id="d-volunteer" checked /> Registered community helper</label>
+    <button id="d-help">First-aid request nearby</button>
+    <button id="d-flat">Flat tyre help nearby</button>
+    <button id="d-ask">Crowd-verify pothole</button>
+
+    <div class="speed" role="group" aria-label="Simulation speed">
+      <span>Speed</span>
+      <button data-speed="1">1×</button>
+      <button data-speed="3" class="on">3×</button>
+      <button data-speed="6">6×</button>
+    </div>
+
+  </aside>
+
+  <div class="phone" aria-label="Phone screen">
+    <div class="statusbar"><span id="p-time">8:30</span><span>Nexus</span><span>●●● 4G</span></div>
+    <div class="screen">
+      <div id="pmap"></div>
+
+      <!-- top instruction -->
+      <section id="instruction" class="instruction" aria-live="polite"></section>
+
+      <!-- speed advice sign -->
+      <section id="speedsign" class="speedsign" hidden></section>
+      <!-- speed-enforcement zone ahead -->
+      <section id="camzone" class="camzone" hidden aria-live="polite"></section>
+
+
+      <!-- crash reported elsewhere / reroute offer -->
+      <section id="notice" class="notice" aria-live="polite" hidden></section>
+
+      <!-- full-screen emergency alert -->
+      <section id="alert" class="alert" role="alert" hidden></section>
+
+      <!-- help request -->
+      <section id="help" class="sheet" hidden></section>
+
+      <!-- map controls: small round buttons on the right edge -->
+      <div class="fabs">
+        <button id="voice-btn" class="fab voice-btn" data-act="voice" aria-pressed="false" aria-label="Voice guidance" hidden>🔇</button>
+        <button id="traffic-btn" class="fab traffic-btn" data-act="traffic" aria-pressed="false" aria-label="Show traffic around me" hidden>🚦</button>
+      </div>
+
+      <!-- bottom dock: trip summary and the three things a rider does -->
+      <div id="dock" class="dock">
+        <!-- someone who can be helped by me: one clear line, not a button label -->
+        <button id="help-banner" class="help-banner" data-act="pp-open" hidden></button>
+        <section id="tripbar" class="tripbar"></section>
+        <nav class="actions" aria-label="Quick actions">
+          <button id="people-btn" class="act people-btn" data-act="pp-open" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.1c2.3.3 4 2 4.5 4.9"/></svg><i class="act-badge" hidden></i></span><span class="lb">People</span></button>
+          <button id="report-btn" class="act report-btn" data-act="rp-open" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/></svg></span><span class="lb">Report</span></button>
+          <button id="problem" class="act problem" data-act="rs-open" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4L12 4z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/></svg></span><span class="lb">Breakdown</span></button>
+        </nav>
+      </div>
+
+      <!-- report a pothole, accident, traffic... -->
+      <section id="report" class="sheet reportsheet" aria-live="polite" hidden></section>
+
+      <!-- "still there?" for a hazard someone else reported -->
+      <section id="confirm" class="confirm" aria-live="polite" hidden></section>
+
+      <!-- the real community: members near me, help requests, messages (js/people.js) -->
+      <section id="people" class="sheet people" aria-live="polite" hidden></section>
+      <section id="sos" class="sheet sos" role="alertdialog" aria-live="assertive" hidden></section>
+
+      <!-- choose where the trip starts and ends -->
+      <section id="picker" class="sheet picker" aria-live="polite" hidden></section>
+      <div id="pick-hint" class="pick-hint" hidden><span>📍 Tap the map to set your <b id="pick-which">destination</b></span><button data-act="pick-cancel">Cancel</button></div>
+
+      <!-- roadside help: my own problem, or a neighbour's -->
+      <section id="roadside" class="sheet roadside" aria-live="polite" hidden></section>
+    </div>
+  </div>
+
+  <div id="loading" class="loading">Loading map…</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/user.js"></script>
+</body>
+</html>

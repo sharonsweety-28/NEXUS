@@ -1,0 +1,8 @@
+{
+  "name": "NEXUS",
+  "description": "Adaptive and Explainable Traffic Intelligence System — Indian-road-aware predictive multi-agent traffic coordination prototype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

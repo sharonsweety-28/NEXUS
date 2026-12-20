@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexus: road safety &amp; emergency control room, Gandhipuram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dash">
+  <nav class="viewbar" aria-label="Switch prototype view">
+    <span>Prototype view:</span>
+    <a href="user.html">User</a>
+    <a href="index.html" aria-current="page">Authorities</a>
+  </nav>
+
+  <div class="app">
+    <!-- ---------------- sidebar ---------------- -->
+    <aside class="side">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>Nexus</h1>
+          <p>Traffic control room</p>
+        </div>
+      </div>
+
+      <nav class="tabs nav" role="tablist" aria-label="Control room pages">
+        <button role="tab" aria-selected="true" data-tab="people"><i aria-hidden="true">◎</i>Drivers &amp; emergency</button>
+        <button role="tab" aria-selected="false" data-tab="community" class="cm-tab"><i aria-hidden="true">♥</i>Community <span id="cm-badge" class="badge cm" hidden></span></button>
+        <button role="tab" aria-selected="false" data-tab="operator"><i aria-hidden="true">⚑</i>Incidents &amp; approvals <span id="op-badge" class="badge" hidden></span></button>
+        <button role="tab" aria-selected="false" data-tab="agents"><i aria-hidden="true">⌘</i>AI agents</button>
+        <button role="tab" aria-selected="false" data-tab="forecast"><i aria-hidden="true">↗</i>Junction forecast</button>
+        <button role="tab" aria-selected="false" data-tab="log"><i aria-hidden="true">≡</i>Event log</button>
+      </nav>
+
+      <section>
+        <h2>Run a scenario</h2>
+        <div class="buttons scen">
+          <button data-scenario="normal">Normal traffic</button>
+          <button data-scenario="peak">Peak hour + rain</button>
+          <button data-scenario="obstruction">Bus breaks down</button>
+          <button data-scenario="puncture">Flat tyre, community helps</button>
+          <button data-scenario="community" class="cm-scen">The community story</button>
+          <button data-scenario="conflict">Ambulance vs crowd at a crossing</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Emergency</h2>
+        <div class="buttons">
+          <button id="crash-here" class="primary">Crash at Gandhipuram</button>
+          <button id="crash-pick">Pick a spot on the map</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Road conditions</h2>
+        <div class="seg" id="weather" role="radiogroup" aria-label="Weather">
+          <button role="radio" aria-checked="true" data-weather="clear">Clear</button>
+          <button role="radio" aria-checked="false" data-weather="light">Light rain</button>
+          <button role="radio" aria-checked="false" data-weather="heavy">Heavy rain</button>
+        </div>
+        <div class="buttons">
+          <button id="block-pick">Block a road (broken-down bus)</button>
+          <button id="block-clear">Clear blocked roads</button>
+          <button id="flat-tyre">Flat tyre on a main road</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Rush hour</h2>
+        <label class="slider">
+          <span>Trips starting per minute <output id="demand-out">60</output></span>
+          <input id="demand" type="range" min="10" max="110" step="5" value="60" />
+        </label>
+      </section>
+
+      <p class="origin">Simulated traffic on real OpenStreetMap roads of Gandhipuram, Coimbatore. Not live sensor data.</p>
+    </aside>
+
+    <!-- ---------------- main ---------------- -->
+    <div class="main">
+      <header class="topbar">
+        <div class="status">
+          <span id="run-chip" class="chip-run"><i aria-hidden="true"></i><span>Running</span></span>
+          <span id="clock">8:30:00</span>
+          <span class="wx">Weather <b id="m-weather">Clear</b></span>
+        </div>
+
+        <div class="mode" role="radiogroup" aria-label="How drivers are guided">
+          <button role="radio" aria-checked="true" data-mode="selfish">Navigation apps today</button>
+          <button role="radio" aria-checked="false" data-mode="coordinated">Coordinated by Nexus</button>
+        </div>
+
+        <div class="speed" role="group" aria-label="Simulation speed">
+          <button data-speed="1">1×</button>
+          <button data-speed="3" class="on">3×</button>
+          <button data-speed="8">8×</button>
+          <button id="pause" aria-label="Pause">❚❚</button>
+        </div>
+
+        <div class="top-actions">
+          <button id="tour-start" class="tourbtn">Guided demo</button>
+          <button id="compare" class="primary dark">Compare both ways</button>
+          <button id="reset" class="ghost">Restart</button>
+        </div>
+      </header>
+
+      <div class="board">
+        <!-- KPI row -->
+        <section class="kpis" aria-label="Traffic now">
+          <div class="kpi">
+            <span class="k-label">Vehicles on the road</span>
+            <b id="m-onroad">0</b>
+            <span class="k-meta" id="k-demand">60 trips starting per minute</span>
+          </div>
+          <div class="kpi">
+            <span class="k-label">Average trip</span>
+            <b id="m-trip">–</b>
+            <span class="k-meta" id="k-trips">Finished trips so far</span>
+          </div>
+          <div class="kpi">
+            <span class="k-label">Jammed road segments</span>
+            <b id="m-jam">0</b>
+            <span class="k-meta"><span id="k-jam-status" class="status-tag good">Flowing</span></span>
+          </div>
+          <div class="kpi">
+            <span class="k-label">Busiest road</span>
+            <b id="m-worst" class="small">–</b>
+            <span class="k-meta" id="m-worst-types"></span>
+          </div>
+          <div class="kpi">
+            <span class="k-label">Drivers following advice</span>
+            <b id="m-follow">–</b>
+            <span class="k-meta" id="k-mode">Navigation apps: no advice given</span>
+          </div>
+          <div class="kpi cm">
+            <span class="k-label">Community</span>
+            <b id="k-online">0</b>
+            <span class="k-meta">members online · roadside help: <span id="m-help">None</span></span>
+          </div>
+        </section>
+
+        <!-- map + current page -->
+        <section class="card mapcard">
+          <div class="card-head">
+            <h2>Live traffic, Gandhipuram</h2>
+            <span class="card-sub">Click a vehicle to see its advice · click a junction for its forecast</span>
+          </div>
+          <div class="mapwrap">
+            <div id="map" aria-label="Map of Gandhipuram with simulated traffic"></div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="flow"></i>Moving</span>
+              <span><i class="slow"></i>Slow</span>
+              <span><i class="jam"></i>Jammed</span>
+              <span><i class="dot two"></i>Two-wheeler</span>
+              <span><i class="dot car"></i>Car</span>
+              <span><i class="dot auto"></i>Auto</span>
+              <span><i class="dot bus"></i>Bus</span>
+              <span><i class="dot truck"></i>Truck</span>
+              <span><i class="dot van"></i>Van</span>
+              <span><i class="dot cycle"></i>Cycle</span>
+              <span><i class="jn-key"></i>Watched junction</span>
+              <span><i class="cone-key">▲</i>Blocked road</span>
+              <span><i class="help-key">♥</i>Community helper</span>
+              <span><i class="rep-key">◉</i>Citizen report</span>
+              <span><i class="dot askedk"></i>Asked to check</span>
+              <span><i class="dot car advised"></i>Following advice</span>
+              <span><i class="dot alerted"></i>Alerted</span>
+            </div>
+            <div id="pick-banner" class="pick-banner" hidden>Click a road to place the crash · <button id="pick-cancel">Cancel</button></div>
+            <div id="block-banner" class="pick-banner" hidden>Click a road where the bus has broken down · <button id="block-cancel">Cancel</button></div>
+            <div id="tour" class="tour" hidden role="dialog" aria-label="Guided demo"></div>
+          </div>
+        </section>
+
+        <section class="card views">
+          <div class="card-head"><h2 id="page-title">Drivers &amp; emergency</h2></div>
+          <div class="pages">
+            <div class="tabpanel" id="tab-people">
+              <div id="selected"></div>
+              <div id="role-cards"></div>
+            </div>
+            <div class="tabpanel" id="tab-community" hidden>
+              <p class="cm-lead">People on the road do what cameras and signals can't: they give way, they check, and they help.</p>
+              <div id="cm-numbers" class="cm-numbers"></div>
+              <button id="cm-story" class="primary cm-story">Play the community story</button>
+              <h3>Ask the crowd</h3>
+              <p class="hint">When a report comes in, only the 3 riders heading to the spot are asked, picked by how close they are and how often they've been right. In a 40-minute test this confirmed real potholes in 41 s instead of 186 s and cleared false alarms in 58 s instead of 208 s (tools/crowd-check.mjs).</p>
+              <ul id="cm-ask" class="approvals cm-list"></ul>
+              <h3>Live from the team's phones</h3>
+              <p class="hint">Phones with the user app open, and their help requests. Nobody joins a group: a request reaches the person's own people anywhere in the city, plus everyone within 2 km of them.</p>
+              <ul id="cm-live" class="approvals cm-list"></ul>
+              <h3>Neighbours helping</h3>
+              <ul id="cm-help" class="approvals cm-list"></ul>
+            </div>
+            <div class="tabpanel" id="tab-operator" hidden>
+              <h3>Safety decisions</h3>
+              <div id="op-decision"></div>
+              <h3>Possible incidents</h3>
+              <ul id="op-incidents" class="approvals incidents"></ul>
+              <h3>Citizen reports</h3>
+              <ul id="op-reports" class="approvals reports"></ul>
+              <h3>Roadside help from the community</h3>
+              <ul id="op-community" class="approvals community"></ul>
+              <h3>Protected streets</h3>
+              <p class="hint">Residential streets are protected. Nexus asks before sending extra traffic through them.</p>
+              <label class="check"><input type="checkbox" id="auto-approve" /> Approve requests automatically</label>
+              <ul id="approvals" class="approvals"></ul>
+            </div>
+            <div class="tabpanel" id="tab-agents" hidden>
+              <p class="hint">Six agents report to one coordinator. A message older than 30 s no longer counts, and a missing answer is never taken as a yes.</p>
+              <label class="check"><input type="checkbox" id="safety-silent" /> Test: Road safety agent stops responding</label>
+              <ul id="agents" class="agents"></ul>
+              <h3>Messages</h3>
+              <ol id="agent-feed" class="log feed"></ol>
+            </div>
+            <div class="tabpanel" id="tab-forecast" hidden>
+              <div id="forecast"></div>
+            </div>
+            <div class="tabpanel" id="tab-log" hidden>
+              <ol id="log" class="log"></ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- analytics row -->
+        <section class="card trendcard">
+          <div class="card-head">
+            <h2>Congestion trend</h2>
+            <span class="card-sub">Jammed road segments, last 15 minutes</span>
+          </div>
+          <div class="trend" id="trend"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Junction load</h2>
+            <span class="card-sub">How full each watched junction is</span>
+          </div>
+          <ul id="jload" class="jload"></ul>
+        </section>
+
+        <section class="card alertcard">
+          <div class="card-head">
+            <h2>Recent alerts</h2>
+          </div>
+          <ol id="alerts" class="alerts"><li class="none">Nothing yet. Alerts from the city appear here as they happen.</li></ol>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Vehicle mix on the road</h2>
+          </div>
+          <ul id="m-types" class="types"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Coordination</h2>
+          </div>
+          <dl class="stats">
+            <div><dt>Profile error (learning)</dt><dd id="m-model">–</dd></div>
+            <div><dt>Streets waiting for approval</dt><dd id="m-approvals">0</dd></div>
+          </dl>
+          <p class="hint" id="mode-hint">Every driver follows the same app, so everyone gets sent to the same "fastest" road.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Emergency timeline</h2>
+          </div>
+          <div id="golden-hour" class="hint" hidden style="margin-bottom:8px;padding:8px 10px;border-radius:8px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);color:#fecaca;"></div>
+          <ol id="timeline" class="timeline"></ol>
+          <p class="hint" id="timeline-empty">No emergency yet. Press <strong>Crash at Gandhipuram</strong> in the sidebar.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="report" class="report" hidden>
+    <div class="report-card" role="dialog" aria-modal="true" aria-labelledby="report-title">
+      <h2 id="report-title">Same rush hour, same crash, two ways</h2>
+      <p class="hint" id="report-sub"></p>
+      <div id="report-body"></div>
+      <button id="report-close" class="primary dark">Back to the map</button>
+    </div>
+  </div>
+
+  <div id="loading" class="loading">Loading Gandhipuram roads…</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

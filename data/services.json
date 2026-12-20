@@ -1,0 +1,380 @@
+[
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "Chandra Honda",
+  "lat": 11.028874,
+  "lon": 76.950851
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "JAYAKRISHNA BAJAJ",
+  "lat": 11.019939,
+  "lon": 76.964042
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "KTM",
+  "lat": 11.02687,
+  "lon": 76.950768
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "Lotus Agency",
+  "lat": 11.032135,
+  "lon": 76.950892
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "Sheriff Motors-Royal Enfield",
+  "lat": 11.009299,
+  "lon": 76.959032
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "Suzuki",
+  "lat": 11.000124,
+  "lon": 76.955754
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler repair",
+  "name": "Two-wheeler repair",
+  "lat": 11.006491,
+  "lon": 76.9457
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler repair",
+  "name": "Two-wheeler repair",
+  "lat": 11.03341,
+  "lon": 76.978754
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "ampere",
+  "lat": 11.019998,
+  "lon": 76.966994
+ },
+ {
+  "kind": "bike",
+  "what": "Two-wheeler shop and service",
+  "name": "hero electric showroom",
+  "lat": 11.021216,
+  "lon": 76.972829
+ },
+ {
+  "kind": "cycle",
+  "what": "Cycle shop",
+  "name": "Cycle shop",
+  "lat": 11.009854,
+  "lon": 76.947239
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "ARC Bharat Petroleum",
+  "lat": 11.027585,
+  "lon": 76.951444
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "BP",
+  "lat": 11.012646,
+  "lon": 76.967343
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "BP Petrol Bunk",
+  "lat": 11.021624,
+  "lon": 76.952441
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Bharat Petroleum",
+  "lat": 10.998592,
+  "lon": 76.983994
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Bharat Petroleum",
+  "lat": 11.005509,
+  "lon": 76.975621
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Bharat Petroleum",
+  "lat": 11.020703,
+  "lon": 76.95291
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Bharat Petroleum",
+  "lat": 11.032853,
+  "lon": 76.951057
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Bharat Petroleum",
+  "lat": 11.031432,
+  "lon": 76.976259
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Fuel station",
+  "lat": 11.011167,
+  "lon": 76.950078
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Fuel station",
+  "lat": 11.001386,
+  "lon": 76.96917
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Fuel station",
+  "lat": 11.006331,
+  "lon": 76.975722
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Fuel station",
+  "lat": 11.006042,
+  "lon": 76.975293
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Fuel station",
+  "lat": 11.016923,
+  "lon": 76.977271
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Fuel station",
+  "lat": 11.025228,
+  "lon": 76.97876
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "HP",
+  "lat": 11.009204,
+  "lon": 76.966912
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "HP",
+  "lat": 11.013592,
+  "lon": 76.95465
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "HP",
+  "lat": 11.015351,
+  "lon": 76.967632
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "HP Petrol Bunk",
+  "lat": 11.02179,
+  "lon": 76.952346
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "HP petrol bunk",
+  "lat": 11.005191,
+  "lon": 76.945868
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Indian Oil",
+  "lat": 11.00944,
+  "lon": 76.944148
+ },
+ {
+  "kind": "fuel",
+  "what": "Fuel station",
+  "name": "Ramsons Petrol Station",
+  "lat": 11.010892,
+  "lon": 76.982069
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Anamalais Chevrolet",
+  "lat": 11.028312,
+  "lon": 76.951405
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Anamalais Toyota",
+  "lat": 11.028243,
+  "lon": 76.952199
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Audi Coimbatore",
+  "lat": 11.003261,
+  "lon": 76.970224
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car mechanic",
+  "name": "Autozone - TATA Authorised Service Centre",
+  "lat": 11.032848,
+  "lon": 76.951481
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Car dealer and service",
+  "lat": 11.010721,
+  "lon": 76.95456
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car mechanic",
+  "name": "Car mechanic",
+  "lat": 11.01103,
+  "lon": 76.958143
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car mechanic",
+  "name": "Defence Motors",
+  "lat": 11.020744,
+  "lon": 76.956949
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car mechanic",
+  "name": "Fiat Service Station (CAI)",
+  "lat": 11.011588,
+  "lon": 76.988451
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Hindusthan Motors",
+  "lat": 11.028243,
+  "lon": 76.950992
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "JKK CAR SALES",
+  "lat": 11.010762,
+  "lon": 76.951426
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Maruti Showroom",
+  "lat": 11.031842,
+  "lon": 76.950975
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Maruti Showroom",
+  "lat": 11.031679,
+  "lon": 76.951382
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Ramani Nissan",
+  "lat": 11.034816,
+  "lon": 76.950394
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Tafe Access Limited",
+  "lat": 10.999185,
+  "lon": 76.98041
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "Volkswagen Coimbatore",
+  "lat": 11.035573,
+  "lon": 76.950343
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "jeep",
+  "lat": 11.02531,
+  "lon": 76.951251
+ },
+ {
+  "kind": "mechanic",
+  "what": "Car dealer and service",
+  "name": "sga cars",
+  "lat": 11.026841,
+  "lon": 76.95161
+ },
+ {
+  "kind": "parts",
+  "what": "Car parts",
+  "name": "Car parts",
+  "lat": 11.006242,
+  "lon": 76.970024
+ },
+ {
+  "kind": "parts",
+  "what": "Car parts",
+  "name": "Car parts",
+  "lat": 11.015037,
+  "lon": 76.988263
+ },
+ {
+  "kind": "parts",
+  "what": "Car parts",
+  "name": "Dhanam auto stores",
+  "lat": 11.010753,
+  "lon": 76.962901
+ },
+ {
+  "kind": "parts",
+  "what": "Car parts",
+  "name": "Officers Club",
+  "lat": 11.006177,
+  "lon": 76.970023
+ },
+ {
+  "kind": "tyres",
+  "what": "Tyre shop",
+  "name": "Yokohama",
+  "lat": 11.021209,
+  "lon": 76.983174
+ }
+]
