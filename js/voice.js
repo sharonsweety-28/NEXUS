@@ -8,7 +8,7 @@
 //   valid() check says it no longer applies, e.g. the turn has already been passed).
 // - Urgent messages (an ambulance behind you, "turn left now") cut in front of everything.
 
-const STORE = "sangam-voice";
+const STORE = "nexus-voice";
 
 export class Voice {
   constructor() {

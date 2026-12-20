@@ -60,7 +60,7 @@ let mode = "selfish";
 // Agents, forecasts, safety decisions, community help, weather, scenarios and the guided demo.
 const setMode = (m) => {
   mode = m; sim.mode = m;
-  sim.log("mode", m === "selfish" ? "Switched to navigation apps" : "Switched to Sangam coordination");
+  sim.log("mode", m === "selfish" ? "Switched to navigation apps" : "Switched to Nexus coordination");
   updateModeUI();
 };
 const community = watchCommunity();
@@ -254,9 +254,9 @@ function renderPeople() {
     </div>` : "";
     const vlabel = VEHICLE_TYPES[sel.type || "car"].label;
     const profile = advice + `<div class="profile">
-      <div><span>Sangam's estimate: follows advice</span><b>${Math.round(sim.estCompliance(d) * 100)}%</b></div>
-      <div><span>Sangam's estimate: accepts up to</span><b>+${fmtDuration(d.est.tol)}</b></div>
-      <div class="truth"><span>Actual (hidden from Sangam)</span><span>${Math.round(d.compliance * 100)}% · +${fmtDuration(d.tolerance)}</span></div>
+      <div><span>Nexus's estimate: follows advice</span><b>${Math.round(sim.estCompliance(d) * 100)}%</b></div>
+      <div><span>Nexus's estimate: accepts up to</span><b>+${fmtDuration(d.est.tol)}</b></div>
+      <div class="truth"><span>Actual (hidden from Nexus)</span><span>${Math.round(d.compliance * 100)}% · +${fmtDuration(d.tolerance)}</span></div>
       <div class="truth"><span>Status</span><span>${sel.followed == null ? (sel.state === "planning" ? "Deciding" : "Using a navigation app") : sel.followed ? "Following the advice" : "Ignored the advice"}</span></div>
     </div>`;
     if (sel.alert) html += plate("alert", `${vlabel} #${d.id}`, "Selected driver", sel.alert.text, sel.alert.why, profile);
@@ -282,7 +282,7 @@ function renderPeople() {
       cards += plate(`${cls} ${v.stale ? "stale" : ""}`, v.who, v.role, v.text, v.why);
     }
     if (sim.mode === "selfish") {
-      cards += `<p class="empty">Drivers get no warning in this mode. Switch to <strong>Coordinated by Sangam</strong> to see lane-clearing alerts and volunteers.</p>`;
+      cards += `<p class="empty">Drivers get no warning in this mode. Switch to <strong>Coordinated by Nexus</strong> to see lane-clearing alerts and volunteers.</p>`;
     }
   } else if (inc) {
     cards += `<p class="empty">Crash on <strong>${esc(inc.road)}</strong>. ${sim.mode === "selfish" ? "Nobody knows yet. Waiting for a bystander to call the emergency line." : "Detecting…"}</p>`;
@@ -346,14 +346,14 @@ function drawTrend() {
   const top = Math.ceil(max / 10) * 10;
   const x = (t) => L0 + ((t - t0) / Math.max(1, t1 - t0)) * (W - L0 - R0);
   const y = (v) => T0 + (1 - v / top) * (H - T0 - B0);
-  // shaded spans where Sangam was coordinating
+  // shaded spans where Nexus was coordinating
   let bands = "";
   for (let i = 0; i < trend.length; i++) {
     if (trend[i].mode !== "coordinated") continue;
     let j = i; while (j + 1 < trend.length && trend[j + 1].mode === "coordinated") j++;
     const xa = x(trend[Math.max(0, i - 1)].t), xb = x(trend[j].t);
     bands += `<rect x="${xa.toFixed(1)}" y="${T0}" width="${Math.max(2, xb - xa).toFixed(1)}" height="${H - T0 - B0}" class="band"/>`;
-    if (xb - xa > 90) bands += `<text x="${(xa + 6).toFixed(1)}" y="${T0 + 12}" class="band-label">Sangam coordinating</text>`;
+    if (xb - xa > 90) bands += `<text x="${(xa + 6).toFixed(1)}" y="${T0 + 12}" class="band-label">Nexus coordinating</text>`;
     i = j;
   }
   const grid = [0, top / 2, top].map((v) => `<line x1="${L0}" x2="${W - R0}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L0 - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("");
@@ -379,7 +379,7 @@ function drawTrend() {
     g.querySelector("line").setAttribute("x1", px); g.querySelector("line").setAttribute("x2", px);
     g.querySelector("circle").setAttribute("cx", px); g.querySelector("circle").setAttribute("cy", py);
     tip.hidden = false;
-    tip.innerHTML = `<b>${best.jam}</b> jammed segments<br><span>${fmtClock(best.t).slice(0, -3)} · ${best.mode === "coordinated" ? "Sangam coordinating" : "navigation apps"}</span>`;
+    tip.innerHTML = `<b>${best.jam}</b> jammed segments<br><span>${fmtClock(best.t).slice(0, -3)} · ${best.mode === "coordinated" ? "Nexus coordinating" : "navigation apps"}</span>`;
     const left = (px / W) * r.width;
     tip.style.left = `${Math.min(r.width - 150, Math.max(0, left - 70))}px`;
     tip.style.top = `${(py / H) * r.height - 58}px`;
@@ -431,7 +431,7 @@ function renderApprovals() {
   if ($("approvals").dataset.key === key) return;
   $("approvals").dataset.key = key;
   if (!list.length) {
-    $("approvals").innerHTML = `<li class="done">No requests yet. ${sim.mode === "selfish" ? "Switch to Coordinated by Sangam to see them." : "They appear when a residential street would relieve a busy road."}</li>`;
+    $("approvals").innerHTML = `<li class="done">No requests yet. ${sim.mode === "selfish" ? "Switch to Coordinated by Nexus to see them." : "They appear when a residential street would relieve a busy road."}</li>`;
     return;
   }
   $("approvals").innerHTML = list.map((a) => `
@@ -478,7 +478,7 @@ function showTab(name) {
 document.querySelectorAll(".mode button").forEach((b) => b.addEventListener("click", () => {
   mode = b.dataset.mode;
   sim.mode = mode;
-  sim.log("mode", mode === "selfish" ? "Switched to navigation apps" : "Switched to Sangam coordination");
+  sim.log("mode", mode === "selfish" ? "Switched to navigation apps" : "Switched to Nexus coordination");
   updateModeUI();
 }));
 document.querySelectorAll(".speed button[data-speed]").forEach((b) => b.addEventListener("click", () => {
@@ -536,7 +536,7 @@ $("compare").addEventListener("click", async () => {
   $("report-body").innerHTML = `<div class="progress"><i id="prog"></i></div><p class="hint" id="prog-label">Running with navigation apps…</p>`;
   const opts = { demand: sim.demand, accidentLatLng: lastCrashSpot };
   const a = await runScenario(graph, usablePlaces, { ...opts, mode: "selfish", onProgress: (p) => { $("prog").style.width = `${p * 50}%`; } });
-  $("prog-label").textContent = "Running with Sangam coordination…";
+  $("prog-label").textContent = "Running with Nexus coordination…";
   const b = await runScenario(graph, usablePlaces, { ...opts, mode: "coordinated", onProgress: (p) => { $("prog").style.width = `${50 + p * 50}%`; } });
   showReport(a, b);
   $("report-close").disabled = false;
@@ -560,7 +560,7 @@ function showReport(a, b) {
   const aidSaved = a.firstAid != null && b.firstAid != null ? a.firstAid - b.firstAid : null;
   $("report-body").innerHTML = `
     <table>
-      <thead><tr><th></th><th>Navigation apps</th><th>Sangam</th><th></th></tr></thead>
+      <thead><tr><th></th><th>Navigation apps</th><th>Nexus</th><th></th></tr></thead>
       <tbody>
         ${row("Ambulance reaches the crash", a.ambulanceOnScene, b.ambulanceOnScene, dur)}
         ${row("First aid starts", a.firstAid, b.firstAid, dur)}
@@ -573,7 +573,7 @@ function showReport(a, b) {
       </tbody>
     </table>
     ${saved != null && saved > 0 ? `<p class="headline">The ambulance arrived ${fmtDuration(saved)} sooner${aidSaved > 0 ? `, and first aid started ${fmtDuration(aidSaved)} earlier` : ""}.</p>` : ""}
-    <p class="hint">Times for the emergency are counted from the moment of the crash. Without Sangam, the simulation assumes a bystander calls after 2 minutes and the call takes another minute to relay. Trip times include trips still on the road at the end. These are simulated results on real Gandhipuram roads, not field measurements.</p>`;
+    <p class="hint">Times for the emergency are counted from the moment of the crash. Without Nexus, the simulation assumes a bystander calls after 2 minutes and the call takes another minute to relay. Trip times include trips still on the road at the end. These are simulated results on real Gandhipuram roads, not field measurements.</p>`;
 }
 
 // ---------------- loop ----------------

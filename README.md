@@ -66,7 +66,7 @@ The user app (`user.html`) is the driver's phone: route suggestion, choice of ve
 - `tools/headless-run.mjs`: prints the comparison in the terminal (`node tools/headless-run.mjs 60`)
 
 
-## Merged from AETHER, plus community roadside help
+## Nexus Multi-Agent Engine & Community Roadside Help
 
 - **Guided demo** (control room, top bar): nine steps from normal traffic to the safety decision and the comparison.
 - **Seven watched junctions** (Gandhipuram bus stand, Cross-Cut Road, 100 Feet Road, RS Puram, Lakshmi Mills, Saibaba Colony, Race Course). Positions are approximate, snapped to the nearest real main-road junction. Each shows vehicles by type, queue, and people waiting to cross (pedestrian numbers are simulated).
@@ -75,9 +75,9 @@ The user app (`user.html`) is the driver's phone: route suggestion, choice of ve
 - **Operator tab**: safety decisions from deterministic rules (SAFE-01 crossings are never skipped, SAFE-02 never push traffic into a blocked road, SAFE-03 road safety must have confirmed recently, SAFE-04 extra time on wet roads), with rejected options and reasons. Approving changes the simulation for a few minutes (coordinated drivers sent around, longer green). Possible incidents (roads slow without being full) can be confirmed or marked as false alarms.
 - **Conditions**: clear / light rain / heavy rain (lower speeds and capacity), block a road (broken-down bus), scenario buttons. Rain, blocked roads and roadside requests reach phones live.
 - **Vans and cycles** join the traffic mix.
-- **Community roadside help**: on the phone, "Vehicle problem?" lets a driver report a flat tyre, breakdown or running out of fuel. Sangam asks nearby community members in plain words ("A car has a flat tyre 490 m from you. Can you guide them to ...?"); one comes over and leads them to the nearest suitable real shop (tyre shops, mechanics, two-wheeler repair, fuel stations from OpenStreetMap, `data/services.json`, built by `python tools/extract-services.py`). Drivers behind are told to move right. The demo button "A car near me has a flat tyre" shows the helper's side.
+- **Community roadside help**: on the phone, "Vehicle problem?" lets a driver report a flat tyre, breakdown or running out of fuel. Nexus asks nearby community members in plain words ("A car has a flat tyre 490 m from you. Can you guide them to ...?"); one comes over and leads them to the nearest suitable real shop (tyre shops, mechanics, two-wheeler repair, fuel stations from OpenStreetMap, `data/services.json`, built by `python tools/extract-services.py`). Drivers behind are told to move right. The demo button "A car near me has a flat tyre" shows the helper's side.
 
-AETHER's React/Express code, PostgreSQL schema and YAML city files were not copied; their ideas run here on the real Gandhipuram road network instead of an 8-junction diagram.
+The standalone React/Express authority dashboard is also included inside `authority-dashboard/` (rebranded to Nexus); the core browser simulation runs directly on the real road network without any build step.
 
 
 ## Citizen reports (potholes, accidents, traffic, blocked roads, waterlogging)
@@ -108,7 +108,7 @@ Also in this round: lane advice only appears when something blocks the road (a c
 
 ## The real community between phones (team members)
 
-This is what "community" means in Sangam: real people on their own phones helping each other. There is no group to join. A help request reaches two kinds of people:
+This is what "community" means in Nexus: real people on their own phones helping each other. There is no group to join. A help request reaches two kinds of people:
 
 - **Nearby now:** everyone with the app within 2 km of you right now, wherever they live. If you live in Race Course but are in Peelamedu today, you help and are helped in Peelamedu.
 - **My people:** the people you added (team, family, friends). They get your request anywhere in the city, and you get theirs. Adding works both ways.

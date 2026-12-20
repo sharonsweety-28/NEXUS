@@ -231,7 +231,7 @@ export class Pledges {
 
   step() {
     const sim = this.sim;
-    if (!this.enabled || sim.mode !== "coordinated") return; // part of Sangam, not of today's navigation apps
+    if (!this.enabled || sim.mode !== "coordinated") return; // part of Nexus, not of today's navigation apps
     for (const r of this.roads) {
       if (r.ambulance) {
         const inc = sim.emergency.incident;

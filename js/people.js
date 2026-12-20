@@ -17,7 +17,7 @@
 import { haversine } from "./graph.js";
 import { directionsUrl, searchUrl, travelMode, mapsLink } from "./gmaps.js";
 
-const STORE = "sangam-person";
+const STORE = "nexus-person";
 const POLL_MS = 1500;
 export const NEAR = 2000; // metres: "nearby now"
 export const SKILLS = {

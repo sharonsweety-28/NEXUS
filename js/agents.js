@@ -1,4 +1,4 @@
-// City agents (merged in from the AETHER prototype), running on the real simulated traffic:
+// City agents (merged in from the NEXUS prototype), running on the real simulated traffic:
 // watched junctions with pedestrians, 5/10/15-minute congestion forecasts that are checked
 // against what really happens, six agents that report to a coordinator, incident detection,
 // and a deterministic safety-rule engine whose decisions an operator approves.
@@ -399,7 +399,7 @@ export class CityAgents {
     if (this.onChange) this.onChange("decision");
   }
 
-  // Deterministic, safety-first resolution (ported from AETHER's conflict engine).
+  // Deterministic, safety-first resolution (ported from NEXUS's conflict engine).
   // A missing or stale message is never treated as approval.
   resolve(j) {
     const sim = this.sim, s = j.state, t = sim.t;
